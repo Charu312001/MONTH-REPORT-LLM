@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LLM Kolkata - Monthly Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(270deg, #ff7e5f, #feb47b, #6a11cb, #2575fc);
+      background-size: 800% 800%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    #pulseScore {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #00ffcc, #00c3ff);
+      box-shadow: 0 0 20px rgba(0,255,204,0.6);
+    }
+
+    .kpi-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: rotate(45deg);
+      top: -100%;
+      left: -100%;
+      transition: 0.5s;
+    }
+
+    .card:hover::before {
+      top: 100%;
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+    }
+
+    .kpi-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .numbers {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .graph {
+      width: 100%;
+      height: 120px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .highlight-section {
+      padding: 40px;
+    }
+
+    .highlight-title {
+      text-align: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .images img {
+      width: 100%;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .images img:hover {
+      transform: scale(1.08) rotate(1deg);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  LEAD LIQUOR MANUFACTURING (LLM) - KOLKATA<br>
+  Monthly Performance Dashboard
+  <div style="margin-top:20px; font-size:20px;">
+    Plant Pulse Score (OEE): <span id="pulseScore">0%</span>
+  </div>
+</header>
+
+<script>
+  let target = 82;
+  let current = 0;
+  let interval = setInterval(() => {
+    if (current >= target) clearInterval(interval);
+    else {
+      current++;
+      document.getElementById("pulseScore").innerText = current + "%";
+    }
+  }, 20);
+</script>
+
+<section class="kpi-section">
+
+  <div class="card"><div class="kpi-title">LTA</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">First Aid Cases</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">OEE</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">Labor Productivity</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">RFT</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">EOL</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">OTIF</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">PPA</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">Water</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">Energy</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">MB Usage</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">WG Wastage</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+  <div class="card"><div class="kpi-title">Bottle Wastage</div><div class="numbers">MTD: -- | YTD: --</div><div class="graph">Graph</div></div>
+
+</section>
+
+<section class="highlight-section">
+  <div class="highlight-title">Monthly Highlights</div>
+  <div class="images">
+    <img src="image1.jpg">
+    <img src="image2.jpg">
+    <img src="image3.jpg">
+  </div>
+</section>
+
+<footer>
+  LLM Vision - Lean | Logical | Meticulous
+</footer>
+
+</body>
+</html>
